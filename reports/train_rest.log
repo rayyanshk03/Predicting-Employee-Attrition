@@ -1,0 +1,11 @@
+train (699689, 27) test (299867, 27) | base rate 0.1779 | 57 token columns, 2788 levels
+  nn fold 0: 0.83318 (37s)
+  nn fold 1: 0.83389 (36s)
+  nn fold 2: 0.83193 (36s)
+  nn fold 3: 0.83390 (37s)
+  nn fold 4: 0.83314 (46s)
+nn                     OOF 0.833196 | folds 0.83318 0.83389 0.83193 0.83390 0.83314
+train (699689, 27) test (299867, 27) | base rate 0.1779 | 57 token columns, 2788 levels
+  cat fold 0: 0.83569 (336s)
+  cat fold 1: 0.83603 (332s)
+train (699689, 27) test (299867, 27) | base rate 0.1779 | 57 token columns, 2788 levels

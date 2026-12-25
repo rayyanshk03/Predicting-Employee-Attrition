@@ -1,0 +1,4 @@
+own               3 members | nested CV 0.835533 (splits 0.835536 0.835534 0.835530) | penalty 3 | picks [3.0, 3.0, 3.0, 3.0, 3.0]
+safe            313 members | nested CV 0.837877 (splits 0.837888 0.837879 0.837864) | penalty 221 | picks [300.0, 300.0, 300.0, 300.0, 30.0]
+bold            344 members | nested CV 0.838054 (splits 0.838053 0.838049 0.838059) | penalty 22 | picks [3.0, 30.0, 300.0, 3.0, 3.0]
+safe vs bold rank correlation on test 0.99962

@@ -1,0 +1,9 @@
+.venv/
+data/
+oof/
+cache/
+smoke/
+submissions/
+__pycache__/
+.DS_Store
+catboost_info/
