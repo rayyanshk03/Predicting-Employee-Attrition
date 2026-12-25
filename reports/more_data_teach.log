@@ -1,0 +1,6 @@
+student clean outer 0: teacher 0.83576 student 0.83574 (101s)
+student clean outer 1: teacher 0.83597 student 0.83596 (102s)
+student clean outer 2: teacher 0.83452 student 0.83451 (101s)
+student leaky outer 0: teacher 0.83576 student 0.83848 (101s)
+student leaky outer 1: teacher 0.83597 student 0.83888 (103s)
+student leaky outer 2: teacher 0.83452 student 0.83748 (102s)

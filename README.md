@@ -61,3 +61,18 @@ Some banks also ship a copy of the training labels; `banks.py` never reads those
 `kaggle/gentf_big.py` scores 0.836849 on its own, our best single model (LightGBM: 0.835373). It does **not** improve the safe stack: `src/check_new.py` gives a gain of -0.000001 against a pass rule fixed before the result, and `src/adds.py` gives it a weight of 0.6 standard errors beside the stack, while a planted signal worth 0.00004 is seen clearly. `src/hidden.py` finds nothing in row order, ids, near-duplicate rows or the original dataset either. No new submission was built from it.
 
 A second version (finer income tokens, random column orders, 20 passes) scores 0.836933, and the average of the two 0.837024. Neither improves the safe stack under the same rule (gains of about 0.000000). `data/kaggle_runs/` holds the raw outputs and is not in git.
+
+## More rows and teaching (26 Dec)
+`src/more_data.py`, on three folds that no clean model saw, with the pass rule fixed before the results. Output: `reports/more_data.txt`.
+
+| Idea | Gain | Verdict |
+|---|---|---|
+| LightGBM on all rows, against five models on 80% each | -0.000020 | no gain |
+| Neural network, same comparison | -0.000197 | worse |
+| Student network taught by a clean teacher blend, added to that teacher | -0.000002 | no gain |
+| Same student, taught from ordinary 5-fold predictions | +0.001478 | **fake**, see below |
+
+- One model does improve with all the rows (LightGBM +0.0004, network +0.0010), but averaging five models trained on different 80% slices already recovers that.
+- The last row is a leak. Ordinary 5-fold predictions come from models that saw the labels of the rows being scored, so the student learns them second-hand. A student taught from the 313-model stack would show the same kind of fake gain, so none was built, and a cross-validation score that jumps after teaching on out-of-fold predictions should not be trusted.
+
+No new submission was built from this.
