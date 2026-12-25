@@ -6,8 +6,9 @@ from pathlib import Path
 import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as Fn
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
-TEST = os.environ.get("REHEARSAL") == "1"
+TEST = os.environ.get("REHEARSAL") == "1"; V = int(os.environ.get("VERSION", "1"))   # version 2: finer income tokens, eight new random orders, more dropout, longer
 D, L, H, EPOCHS, B, LR, UNLAB, NORD, DROP = (48, 2, 4, 5, 256, 6e-3, .35, 8, 0.) if TEST else (256, 6, 8, 16, 1024, 1.5e-3, .35, 8, .1)
+if V == 2 and not TEST: EPOCHS, DROP = 20, .15
 BUDGET_H = float(os.environ.get("BUDGET_H", "7.5"))                  # whole run, so output is saved before the session limit
 IN = next(p.parent for r in os.environ.get("DATA", "/kaggle/input").split(":") for p in Path(r).rglob("train.csv")); OUT = Path(os.environ.get("OUT", "/kaggle/working"))
 gpu = sys.argv[1]; dev = f"cuda:{gpu}" if torch.cuda.is_available() else "cpu"; typ = dev.split(":")[0]; T0 = time.time()
@@ -20,6 +21,7 @@ def tokenise(a):
     for c in a:
         s = a[c]
         if s.dtype.kind == "f": r = (s*10).round().astype(int); T[c] = r//10; T[c + ".d"] = r % 10
+        elif s.dtype.kind in "iu" and s.nunique() > 500 and V == 2: T[c] = s//1000; T[c + ".d"] = s % 1000//50
         elif s.dtype.kind in "iu" and s.nunique() > 500: T[c] = s//200
         else: T[c] = s.astype(str)
     out, base = [], 3                                               # 0 stays, 1 leaves, 2 unknown
@@ -32,7 +34,8 @@ def tokenise(a):
 def orders(names):
     main = ["engagement_score", "burnout_score", "work_life_balance_score", "overtime_hours_per_week", "manager_support_score", "stock_option_level", "monthly_income"]
     cols = [n for n in names if not n.endswith(".d")]; first = [c for c in main if c in cols] + [c for c in cols if c not in main]
-    ex = lambda cs: [names.index(x) for c in cs for x in (c, c + ".d") if x in names]; r = np.random.default_rng(7)
+    ex = lambda cs: [names.index(x) for c in cs for x in (c, c + ".d") if x in names]; r = np.random.default_rng(6 + V)
+    if V == 2: return torch.tensor([ex(list(r.permutation(cols))) for _ in range(NORD)])
     return torch.tensor([ex(cols), ex(cols[::-1]), ex(first), ex(first[::-1])] + [ex(list(r.permutation(cols))) for _ in range(NORD - 4)])
 
 
@@ -58,7 +61,7 @@ class Gen(nn.Module):
 
 
 tr, te = pd.read_csv(IN / "train.csv"), pd.read_csv(IN / "test.csv")
-if TEST: tr, te = tr.iloc[:40000], te.iloc[:4000]
+if TEST: tr, te = tr.iloc[:int(os.environ.get("ROWS", 40000))], te.iloc[:4000]
 y = tr["attrition"]; y = (y.to_numpy() if y.dtype.kind in "biuf" else y.astype(str).str.lower().isin(["yes", "1", "true"]).to_numpy()).astype(np.int8); n = len(y)
 f = np.empty(n, np.int8)
 for i, (_, v) in enumerate(StratifiedKFold(5, shuffle=True, random_state=42).split(np.zeros(n), y)): f[v] = i
@@ -69,7 +72,7 @@ print(f"gpu {gpu}: {dev}, torch {torch.__version__}, {n} train, {len(te)} test, 
 def run(k, left):
     """left = folds still to do on this GPU, counting this one; epochs shrink if the clock would run out"""
     lab = torch.full((len(X),), 2, device=dev); trn = np.flatnonzero(f != k); lab[torch.tensor(trn, device=dev)] = torch.tensor(y[trn].astype(np.int64), device=dev)
-    un = np.r_[np.flatnonzero(f == k), np.arange(n, len(X))]; rng = np.random.default_rng(1000 + k); torch.manual_seed(1000 + k)
+    un = np.r_[np.flatnonzero(f == k), np.arange(n, len(X))]; rng = np.random.default_rng(1000*V + k); torch.manual_seed(1000*V + k)
     net = Gen(vocab, X.shape[1], ords).to(dev); ema = Gen(vocab, X.shape[1], ords).to(dev); ema.load_state_dict(net.state_dict()); ema.eval()
     P, Q = list(net.parameters()), list(ema.parameters()); per = (len(trn) + int(UNLAB*len(un)))//B
     opt = torch.optim.AdamW([dict(params=[p for p in P if p.ndim > 1], weight_decay=.05), dict(params=[p for p in P if p.ndim < 2], weight_decay=0)], lr=LR, betas=(.9, .98))
@@ -101,7 +104,7 @@ def run(k, left):
             print(f"fold {k}: {per} steps per epoch, {mins:.1f} min per epoch, running {epochs} epochs", flush=True)
         print(f"  fold {k} epoch {ep}/{epochs} loss {tot.item()/per:.4f} | AUC on 1/8 of held-out fold {roc_auc_score(y[q.cpu().numpy()], m.sum(1)):.5f} ({mins:.0f} min)", flush=True)
     v, t = score(va), score(torch.arange(n, len(X), device=dev)); assert np.isfinite(v).all() and np.isfinite(t).all()
-    np.savez_compressed(OUT / f"gentf_big_pred_{k}.npz", idx=va.cpu().numpy(), va=v.sum(1), te=t.sum(1), test_id=te["id"].to_numpy())
+    np.savez_compressed(OUT / f"gentf_big{V if V > 1 else ''}_pred_{k}.npz", idx=va.cpu().numpy(), va=v.sum(1), te=t.sum(1), test_id=te["id"].to_numpy())
     print(f"fold {k} done: AUC {roc_auc_score(y[f == k], v.sum(1)):.5f}, {(time.time() - T0)/3600:.2f} h so far", flush=True)
 
 
