@@ -1,0 +1,10 @@
+gentfbig               OOF 0.836849 | folds 0.83705 0.83714 0.83590 0.83742 0.83676
+own models in the baseline: ['glm', 'lgb', 'nn'] | best member 0.83833 (one third of rows) | same rows, gentfbig: 0.83775
+closest member, rank correlation: 0.99680 | test/OOF spread 1.000
+split 42: without 0.837888 | with 0.837887 | gain -0.000001 (standard error 0.000001) | shuffled control +0.000000
+split 43: without 0.837879 | with 0.837878 | gain -0.000000 (standard error 0.000001) | shuffled control -0.000001
+split 44: without 0.837864 | with 0.837863 | gain -0.000001 (standard error 0.000001) | shuffled control +0.000000
+
+average gain -0.000001, standard error 0.000001, -0.9 standard errors
+up on every split: False | more than 2 standard errors: False | beats shuffled control: False
+RESULT: NO REAL GAIN

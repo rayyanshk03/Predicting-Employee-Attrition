@@ -56,3 +56,6 @@ Some banks also ship a copy of the training labels; `banks.py` never reads those
 
 ## Is any signal left? (25 Dec)
 `src/leftover.py` looks for patterns in what the safe stack gets wrong: every single column, all 351 column pairs, and LightGBM started from the stack's own prediction. On our simple GLM (the control) it finds clear misses. On the stack it finds none, and boosting from it lowers held-out AUC. So new pair features are unlikely to help; the route left is stronger single models and averaging. `src/stackers.py`: other ways of combining the members change nested CV by 0.00003 at most.
+
+## Bigger transformer, trained on Kaggle GPUs (25 Dec)
+`kaggle/gentf_big.py` scores 0.836849 on its own, our best single model (LightGBM: 0.835373). It does **not** improve the safe stack: `src/check_new.py` gives a gain of -0.000001 against a pass rule fixed before the result, and `src/adds.py` gives it a weight of 0.6 standard errors beside the stack, while a planted signal worth 0.00004 is seen clearly. `src/hidden.py` finds nothing in row order, ids, near-duplicate rows or the original dataset either. No new submission was built from it.

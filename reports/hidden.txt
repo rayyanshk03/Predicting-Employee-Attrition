@@ -1,0 +1,7 @@
+row order: trend z -1.2 | 200 blocks of rows, z -2.2
+neighbouring rows' leftovers: {1: 0.2, 2: 0.4, 3: -0.1, 5: 0.0, 10: -1.0}
+last digits of id: {2: np.float64(-1.0), 5: np.float64(-1.2), 7: np.float64(-0.2), 10: np.float64(-1.2), 16: np.float64(-1.4), 100: np.float64(-0.3)}
+exact repeats of a whole row: 0
+closest original row: its label z 0.5 | mean label of 10 closest z 1.4 | distance z 0.1
+rows sharing income, role and age with an original row: 5733 | that row's label z 0.6
+rows sharing income, role, age, department with another training row: 471307 | the others' leftovers z -1.4

@@ -1,0 +1,4 @@
+gentfbig                           AUC 0.83685 | weight +0.027 beside stack +1.615, z +0.6 | cross-fitted gain -0.000002 (se 0.000001)
+control: planted signal 0.0        AUC 0.83761 | weight -0.291 beside stack +1.932, z -2.9 | cross-fitted gain +0.000000 (se 0.000005)
+control: planted signal 0.001      AUC 0.83777 | weight +0.368 beside stack +1.274, z +3.7 | cross-fitted gain +0.000003 (se 0.000007)
+control: planted signal 0.002      AUC 0.83787 | weight +0.683 beside stack +0.959, z +6.9 | cross-fitted gain +0.000040 (se 0.000012)
