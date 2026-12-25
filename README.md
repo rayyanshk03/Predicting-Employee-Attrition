@@ -24,11 +24,11 @@ files (downloaded from their authors) and the generated submission files.
 | Stack | `src/stack.py` | Penalised logistic stack, scored with nested CV on three splits |
 
 ## Which files to submit
-| File | Nested CV | Role |
-|---|---|---|
-| `submissions/safe.csv` | 0.837877 | Final pick 1. Leaves out one bank whose gain looks like overfitting |
-| `submissions/bold.csv` | 0.838054 | Final pick 2. Includes that bank; better only if its gain is real |
-| `submissions/middle.csv` | not scored | Average of the ranks of the two |
+| File | Nested CV | Public score | Role |
+|---|---|---|---|
+| `submissions/safe.csv` | 0.837877 | 0.83893 | Final pick 1. Leaves out one bank whose gain looks like overfitting |
+| `submissions/bold.csv` | 0.838054 | 0.83873 | Final pick 2 for now. Includes that bank: higher CV but lower public score, the overfitting pattern |
+| `submissions/middle.csv` | not scored | not submitted | Average of the ranks of the two |
 
 Select both `safe` and `bold` as the two final submissions. Do not switch picks because of small public score differences.
 
@@ -53,3 +53,6 @@ dimitriostsiakoulias, megayak, jinusun, subodhdahal, vedant26s, areebbb, amanata
 manmandeai, shahriarahmedseam, aphoristicartist, zhurunda, noir1112, sanikamal.
 Original dataset: uditjain13. Generator recipe: Masaya Kawamata.
 Some banks also ship a copy of the training labels; `banks.py` never reads those columns.
+
+## Is any signal left? (25 Dec)
+`src/leftover.py` looks for patterns in what the safe stack gets wrong: every single column, all 351 column pairs, and LightGBM started from the stack's own prediction. On our simple GLM (the control) it finds clear misses. On the stack it finds none, and boosting from it lowers held-out AUC. So new pair features are unlikely to help; the route left is stronger single models and averaging. `src/stackers.py`: other ways of combining the members change nested CV by 0.00003 at most.

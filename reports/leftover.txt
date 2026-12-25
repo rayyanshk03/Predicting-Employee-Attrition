@@ -1,0 +1,12 @@
+
+== control: own GLM: AUC 0.834943
+single columns, top z: {'monthly_income': 9.2, 'performance_rating': 0.3, 'work_mode': -0.5, 'uses_ai_tools_at_work': -1.0} 
+pairs (351), top z: {'engagement_score x performance_rating': 25.9, 'salary_hike_pct x engagement_score': 11.0, 'overtime_hours_per_week x department': 9.5, 'manager_support_score x performance_rating': 7.5, 'burnout_score x work_mode': 7.1, 'overtime_hours_per_week x job_role': 6.4} 
+pairs: mean z -0.40, sd 2.21 (pure noise is about 0 and 1); chance maximum about 2.8
+boosted from it: {100: '+0.000113', 300: '+0.000115', 600: '+0.000059'}
+
+== safe stack: AUC 0.837896
+single columns, top z: {'work_mode': -0.7, 'years_since_promotion': -0.8, 'engagement_score': -0.8, 'num_prior_companies': -0.9} 
+pairs (351), top z: {'engagement_score x last_review_score': 1.3, 'years_at_company x engagement_score': 1.1, 'commute_minutes x engagement_score': 1.1, 'num_prior_companies x marital_status': 0.7, 'years_since_promotion x performance_rating': 0.7, 'work_life_balance_score x education_level': 0.6} 
+pairs: mean z -1.22, sd 0.78 (pure noise is about 0 and 1); chance maximum about 2.8
+boosted from it: {100: '-0.000064', 300: '-0.000158', 600: '-0.000295'}
