@@ -23,7 +23,7 @@ def gain(y, new, old):
 
 if __name__ == "__main__":
     name = sys.argv[1]; _, y, _, _, _ = C.load(); f = C.folds(y); auc = C.roc_auc_score
-    own = [n for n in sorted(p.name[4:-8] for p in C.OOF.glob("own_*_oof.npy")) if n != name]
+    own = [n for n in ("glm", "lgb", "nn") if n != name]      # fixed baseline, the same members as safe.csv
     c, ct = np.load(C.OOF / f"own_{name}_oof.npy").astype(np.float32), np.load(C.OOF / f"own_{name}_test.npy")
     assert len(c) == len(y) and np.isfinite(c).all() and np.isfinite(ct).all(), "bad prediction file"
     A = np.load(C.OOF / "bank_oof.npy"); names = json.loads((C.OOF / "bank_names.json").read_text())

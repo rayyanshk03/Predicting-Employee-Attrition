@@ -59,3 +59,5 @@ Some banks also ship a copy of the training labels; `banks.py` never reads those
 
 ## Bigger transformer, trained on Kaggle GPUs (25 Dec)
 `kaggle/gentf_big.py` scores 0.836849 on its own, our best single model (LightGBM: 0.835373). It does **not** improve the safe stack: `src/check_new.py` gives a gain of -0.000001 against a pass rule fixed before the result, and `src/adds.py` gives it a weight of 0.6 standard errors beside the stack, while a planted signal worth 0.00004 is seen clearly. `src/hidden.py` finds nothing in row order, ids, near-duplicate rows or the original dataset either. No new submission was built from it.
+
+A second version (finer income tokens, random column orders, 20 passes) scores 0.836933, and the average of the two 0.837024. Neither improves the safe stack under the same rule (gains of about 0.000000). `data/kaggle_runs/` holds the raw outputs and is not in git.

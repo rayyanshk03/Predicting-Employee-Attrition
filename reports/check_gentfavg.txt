@@ -1,0 +1,11 @@
+Failed to create PreventUserIdleSystemSleep assertion
+gentfavg               OOF 0.837024 | folds 0.83718 0.83732 0.83610 0.83769 0.83685
+own models in the baseline: ['glm', 'lgb', 'nn'] | best member 0.83833 (one third of rows) | same rows, gentfavg: 0.83791
+closest member, rank correlation: 0.99722 | test/OOF spread 1.000
+split 42: without 0.837888 | with 0.837888 | gain -0.000000 (standard error 0.000001) | shuffled control +0.000000
+split 43: without 0.837879 | with 0.837878 | gain -0.000000 (standard error 0.000001) | shuffled control -0.000001
+split 44: without 0.837864 | with 0.837863 | gain -0.000001 (standard error 0.000001) | shuffled control +0.000000
+
+average gain -0.000000, standard error 0.000001, -0.5 standard errors
+up on every split: False | more than 2 standard errors: False | beats shuffled control: False
+RESULT: NO REAL GAIN
