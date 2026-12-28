@@ -1,0 +1,11 @@
+nn fold 0: AUC 0.83237, 42s
+nn fold 1: AUC 0.83443, 44s
+nn fold 2: AUC 0.83478, 62s
+nn fold 3: AUC 0.83351, 72s
+nn fold 4: AUC 0.83296, 68s
+nn fold 5: AUC 0.83235, 68s
+nn fold 6: AUC 0.83349, 73s
+nn fold 7: AUC 0.83496, 71s
+nn fold 8: AUC 0.83226, 70s
+nn fold 9: AUC 0.83431, 71s
+nn 10-fold OOF AUC 0.833529

@@ -1,0 +1,18 @@
+== truth: plain
+ten: 53 members, spread lost on test 0.061 of the total; of the differences between members 0.224
+  run 0: full -0.000119 half +0.000016 inner -0.000609 psd -0.000088 truth +0.000094 (5s)
+  run 1: full -0.000183 half -0.000021 inner -0.000689 psd -0.000182 truth +0.000094 (7s)
+  run 2: full -0.000100 half -0.000001 inner -0.000589 psd -0.000034 truth +0.000109 (9s)
+  run 3: full -0.000144 half +0.000011 inner -0.000568 psd -0.000048 truth +0.000097 (12s)
+  run 4: full -0.000186 half +0.000003 inner -0.000734 psd -0.000198 truth +0.000098 (14s)
+  run 5: full -0.000513 half -0.000016 inner -0.000712 psd -0.000554 truth +0.000103 (16s)
+  mean gain over plain: full -0.000208 half -0.000001 inner -0.000650 psd -0.000184 truth +0.000099
+== truth: half
+ten: 53 members, spread lost on test 0.061 of the total; of the differences between members 0.224
+  run 0: full +0.000193 half +0.000128 inner -0.000310 psd +0.000101 truth +0.000436 (6s)
+  run 1: full +0.000138 half +0.000069 inner -0.000384 psd +0.000151 truth +0.000438 (8s)
+  run 2: full +0.000235 half +0.000095 inner -0.000243 psd +0.000282 truth +0.000446 (10s)
+  run 3: full +0.000224 half +0.000144 inner -0.000242 psd +0.000194 truth +0.000444 (13s)
+  run 4: full +0.000162 half +0.000116 inner -0.000415 psd +0.000145 truth +0.000459 (15s)
+  run 5: full -0.000144 half +0.000116 inner -0.000391 psd -0.000269 truth +0.000463 (17s)
+  mean gain over plain: full +0.000135 half +0.000111 inner -0.000331 psd +0.000101 truth +0.000448

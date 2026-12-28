@@ -1,0 +1,11 @@
+lgb fold 0: AUC 0.83386, 11s
+lgb fold 1: AUC 0.83685, 80s
+lgb fold 2: AUC 0.83659, 38s
+lgb fold 3: AUC 0.83511, 27s
+lgb fold 4: AUC 0.83486, 51s
+lgb fold 5: AUC 0.83420, 27s
+lgb fold 6: AUC 0.83622, 97s
+lgb fold 7: AUC 0.83654, 115s
+lgb fold 8: AUC 0.83457, 22s
+lgb fold 9: AUC 0.83583, 72s
+lgb 10-fold OOF AUC 0.835453

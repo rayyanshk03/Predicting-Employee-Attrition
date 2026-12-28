@@ -1,0 +1,18 @@
+
+ten: 53 members, 36 penalties, 118s | first fold picks [('ridge', 30.0), ('eig', 0.25, 10.0), ('fam', 40, 10.0, 300.0), ('eig', 0.25, 10.0)] | second [('ridge', 30.0), ('eig', 0.25, 10.0), ('fam', 40, 10.0, 300.0), ('eig', 0.25, 10.0)]
+  ridge  nested CV 0.837773
+  eig    nested CV 0.837777
+  fam    nested CV 0.837762
+  any    nested CV 0.837772
+   ten eig against ridge: +0.000003 (se 0.000003, +1.0) | splits +0.000003 +0.000003 +0.000004 | no real gain
+   ten fam against ridge: -0.000012 (se 0.000005, -2.3) | splits -0.000012 -0.000014 -0.000010 | no real gain
+   ten any against ridge: -0.000002 (se 0.000003, -0.6) | splits +0.000001 -0.000007 +0.000001 | no real gain
+
+new5: 435 members, 36 penalties, 935s | first fold picks [('ridge', 300.0), ('eig', 0.25, 300.0), ('fam', 12, 100.0, 300.0), ('eig', 0.25, 300.0)] | second [('ridge', 300.0), ('eig', 0.5, 1000.0), ('fam', 12, 100.0, 300.0), ('eig', 0.5, 1000.0)]
+  ridge  nested CV 0.837789
+  eig    nested CV 0.837781
+  fam    nested CV 0.837789
+  any    nested CV 0.837783
+   new5 eig against ridge: -0.000009 (se 0.000004, -2.1) | splits -0.000016 -0.000007 -0.000003 | no real gain
+   new5 fam against ridge: -0.000001 (se 0.000001, -0.6) | splits -0.000001 -0.000001 -0.000001 | no real gain
+   new5 any against ridge: -0.000007 (se 0.000003, -2.5) | splits -0.000015 -0.000004 -0.000000 | no real gain

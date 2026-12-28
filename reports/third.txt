@@ -1,0 +1,33 @@
+detected splits: {'5fold': 785, '10fold': 105, 'unclear': 6, '5fold_s2024': 2}
+new5        435 members | nested CV 0.837789 (0.837809 0.837781 0.837778) | penalty 300 | shrink 0.924 | 2s
+ten          53 members | nested CV 0.837788 (0.837795 0.837777 0.837791) | penalty 4 | shrink 0.872 | 4s
+best 10-fold members: [0.83735, 0.83723, 0.83721, 0.83711, 0.83707, 0.83705, 0.83705, 0.83705, 0.83704, 0.83702, 0.83702, 0.83701]
+1 members, alone 0.837350
+   5-fold blend + 0.15 of it against 5-fold blend: -0.000002 (se 0.000006, -0.3) | splits -0.000005 -0.000000 +0.000001 | no real gain
+   5-fold blend + 0.3 of it against 5-fold blend: -0.000025 (se 0.000012, -2.0) | splits -0.000031 -0.000022 -0.000021 | no real gain
+   5-fold blend + 0.5 of it against 5-fold blend: -0.000090 (se 0.000021, -4.3) | splits -0.000100 -0.000085 -0.000083 | no real gain
+tmp3          3 members | nested CV 0.837411 (0.837410 0.837411 0.837410) | penalty 30000 | shrink 0.748 | 46s
+3 members, alone 0.837411
+   5-fold blend + 0.15 of it against 5-fold blend: +0.000003 (se 0.000006, +0.5) | splits -0.000000 +0.000004 +0.000005 | no real gain
+   5-fold blend + 0.3 of it against 5-fold blend: -0.000015 (se 0.000012, -1.2) | splits -0.000021 -0.000012 -0.000012 | no real gain
+   5-fold blend + 0.5 of it against 5-fold blend: -0.000072 (se 0.000021, -3.5) | splits -0.000082 -0.000067 -0.000066 | no real gain
+tmp6          6 members | nested CV 0.837592 (0.837601 0.837587 0.837587) | penalty 162 | shrink 0.741 | 71s
+6 members, alone 0.837592
+   5-fold blend + 0.15 of it against 5-fold blend: +0.000020 (se 0.000006, +3.5) | splits +0.000020 +0.000020 +0.000018 | up on all, above 2 se
+   5-fold blend + 0.3 of it against 5-fold blend: +0.000022 (se 0.000011, +1.9) | splits +0.000022 +0.000023 +0.000020 | no real gain
+   5-fold blend + 0.5 of it against 5-fold blend: -0.000003 (se 0.000019, -0.1) | splits -0.000004 -0.000000 -0.000003 | no real gain
+tmp12        12 members | nested CV 0.837579 (0.837578 0.837572 0.837586) | penalty 22 | shrink 0.817 | 107s
+12 members, alone 0.837579
+   5-fold blend + 0.15 of it against 5-fold blend: +0.000020 (se 0.000006, +3.5) | splits +0.000018 +0.000021 +0.000023 | up on all, above 2 se
+   5-fold blend + 0.3 of it against 5-fold blend: +0.000022 (se 0.000012, +1.9) | splits +0.000017 +0.000023 +0.000027 | no real gain
+   5-fold blend + 0.5 of it against 5-fold blend: -0.000004 (se 0.000019, -0.2) | splits -0.000014 -0.000003 +0.000005 | no real gain
+tmpown        3 members | nested CV 0.835643 (0.835644 0.835646 0.835640) | penalty 3 | shrink 0.774 | 133s
+   clean + 0.1 of our own three against clean: -0.000036 (se 0.000009, -4.1) | splits -0.000037 -0.000034 -0.000035 | no real gain
+   clean + 0.2 of our own three against clean: -0.000113 (se 0.000017, -6.5) | splits -0.000117 -0.000111 -0.000113 | no real gain
+ten          53 members | nested CV 0.837788 (0.837795 0.837777 0.837791) | penalty 4 | shrink 0.872 | 2s
+spread test/train of the new ones [0.997 1.    1.   ] | closest member correlation [np.float64(0.976), np.float64(0.995), np.float64(0.995)]
+ten+nn+glm+lgb   56 members | nested CV 0.837785 (0.837795 0.837774 0.837785) | penalty 4 | shrink 0.873 | 4s
+   ten+nn+glm+lgb against ten: -0.000003 (se 0.000003, -0.9) | splits +0.000000 -0.000003 -0.000007 | no real gain
+new5        435 members | nested CV 0.837789 (0.837809 0.837781 0.837778) | penalty 300 | shrink 0.924 | 8s
+   pair with them against pair without: -0.000001 (se 0.000002, -0.8) | splits +0.000001 -0.000001 -0.000003 | no real gain
+pair with them, nested CV 0.837906

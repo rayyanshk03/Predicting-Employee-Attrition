@@ -26,7 +26,7 @@ files (downloaded from their authors) and the generated submission files.
 ## Which files to submit
 | File | Nested CV | Public score | Role |
 |---|---|---|---|
-| `submissions/clean.csv` | 0.837905 | not submitted yet | Final pick 1 (28 Dec). Never mixes models made on different data splits |
+| `submissions/clean.csv` | 0.837905 | 0.83889 | Final pick 1 (28 Dec). Never mixes models made on different data splits |
 | `submissions/safe.csv` | 0.837877 | 0.83893 | Final pick 2. The first blend, without the bank whose gain looks like overfitting |
 | `submissions/bold.csv` | 0.838054 | 0.83873 | Not a pick. Includes that bank: higher CV but lower public score, the overfitting pattern |
 
@@ -95,3 +95,16 @@ No new submission was built from this.
 - The 174 new 5-fold members add +0.000010, which is inside the noise (the same members with shuffled rows cost 0.000035, so they are not harmful). Averaging the 5-fold and 10-fold blends adds +0.000115 (5.6 standard errors, up on all three stacking splits).
 - Against `safe.csv` the new file is +0.000030 better (1.8 standard errors), so it is probably a little better, not proven better. The two agree at a rank correlation of 0.99987.
 - `carry.py`: on our own two models, the gain from blending did show up on rows no model had seen. Another team reported the opposite for mixed-split banks, so the clean version is preferred.
+
+## Five more ideas, none kept (28 Dec)
+`clean.csv` scored 0.83889 in public against 0.83893 for `safe.csv`. A gap of 0.00004 is inside the noise, so the picks still go by nested CV.
+
+| Idea | Script | Result |
+|---|---|---|
+| Smarter weights for the blend (shrink towards groups of similar models, or by how much they differ) | `src/weights.py` | -0.000012 to +0.000003, no gain |
+| Our own network, GLM and LightGBM on the 10-fold split | `src/ten_own.py`, `src/ten_check.py` | -0.000001 on the final average, no gain |
+| Weights corrected for test predictions being averaged over folds | `src/testcov.py`, `src/testcov_sim.py` | +0.000002 to +0.000012 on unseen rows, inside the noise; in simulation it helps or hurts depending on the assumption, so not used |
+| Transformer in a small blend | `src/gentf_worth.py` | about +0.00002, and the 10-fold group already has one |
+| A third data split | `src/third.py` | about +0.00002 at best with six strong models. Estimated by cutting down the 10-fold group, not by training one |
+
+No new submission was built from this.
