@@ -123,3 +123,14 @@ The method is [Omralinov Tamerlan's NARWHAL](https://www.kaggle.com/code/omralin
 | Best gentle version of 18 | +0.00007 | +0.000005, far below the 0.00003 set beforehand as worth using |
 
 `src/lbfiles.py`: judged by our own probabilities, which predicted the private loss in the replay closely (-0.0035 against -0.0033), the two real 0.84581 files should score about 0.0066 below `clean.csv` on the private rows. This assumes their moves carry no information about private rows. The entries are unchanged.
+
+## Models hidden in notebook outputs (28 Dec)
+Some authors leave model predictions in a notebook's output without making a dataset. `src/banks4.py` (output `reports/banks4.log`, `reports/banks4_members.csv`) takes 16 such notebooks: 57 new 5-fold models and 3 new 10-fold ones after removing copies, among them a transformer reading the columns in reverse, two ResNets and several GLM-started boosters (best 0.83703 alone).
+
+| Added to | New models | Nested CV change |
+|---|---|---|
+| 5-fold blend | 57 | +0.000002 (0.3 standard errors) |
+| 10-fold blend | 3 | -0.000004 |
+| `clean.csv` | 60 | +0.000002 (0.5 standard errors) |
+
+None passed the rule set beforehand, so no new file was written. About 220 of 576 public notebooks were not looked at, because Kaggle stopped answering after many requests in a short time. After 174 new models added 0.00001 and these 57 added nothing, more of the same kind is unlikely to help.

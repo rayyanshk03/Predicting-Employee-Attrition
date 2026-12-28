@@ -1,0 +1,89 @@
+copy actuallyhrishi/re-lab/oof_linear auc 0.83105 of ours
+copy alexchilton/-83877/oof_CatBoost auc 0.83574 of ours
+copy alexchilton/-83877/oof_Cat_AllCategorical auc 0.83633 of ours
+copy alexchilton/-83877/oof_LGB_TE_2leaves auc 0.83589 of ours
+copy alexchilton/-83877/oof_XGBoost auc 0.83545 of ours
+copy ashtonpeng/-trees/oof--glm_cnt:attrition auc 0.83584 of ours
+copy ashtonpeng/-trees/oof--glm_te:attrition auc 0.83547 of ours
+copy dariushafshar/0-8353/oof_glm_values auc 0.83366 of ours
+copy dariushafshar/0-8353/oof_nn_mlp_plr auc 0.83534 of ours
+copy dariushafshar/0-8353/oof_nn_tabm auc 0.83535 of ours
+                                                            member      auc  closest     split   strength     half    shift       sd
+9                    aaravdc/acking/artifacts--xgb_from_linear_oof  0.83703  0.99845     5fold    4.29243  1.19165  0.00057  0.99991
+63                          baseershah/-83704/oof_lgb_3leaf_dgp_ms  0.83700  0.99719     5fold    8.14434  1.15367  0.00034  0.99721
+52                  ashtonpeng/-trees/oof--glm_boost_xgb:attrition  0.83697  0.99935     5fold    5.37433  1.17903  0.00052  0.99957
+3                    aaravdc/acking/artifacts--lgb_from_linear_oof  0.83693  0.99834     5fold    3.98475  1.20241  0.00070  0.99985
+50                  ashtonpeng/-trees/oof--glm_boost_lgb:attrition  0.83691  0.99933     5fold    4.56801  1.20017  0.00055  0.99983
+0                    aaravdc/acking/artifacts--cat_from_linear_oof  0.83686  0.99779     5fold    3.29400  1.25778  0.00066  0.99986
+8                            aaravdc/acking/artifacts--realmlp_oof  0.83685  0.99768     5fold    5.76264  1.14431  0.00087  1.00041
+51                  ashtonpeng/-trees/oof--glm_boost_raw:attrition  0.83680  0.99957     5fold    3.25028  1.20449  0.00055  1.00017
+58    asifur000/book-3/oof_xgb_s6e12_fe1_bag:oof_xgb_s6e12_fe1_bag  0.83663  0.99600     5fold    4.19896  1.17967  0.00218  0.99802
+57    asifur000/book-3/oof_lgb_s6e12_fe1_bag:oof_lgb_s6e12_fe1_bag  0.83662  0.99625     5fold    3.15489  1.16220  0.00180  0.99876
+7                      aaravdc/acking/artifacts--realmlp_light_oof  0.83660  0.99791     5fold    4.62711  1.11055  0.00099  0.99968
+55            asifur000/book-2/oof_lgb_s6e12_fe2:oof_lgb_s6e12_fe2  0.83657  0.99768     5fold    4.39305  1.15559  0.00196  0.99855
+30                           alexchilton/-83877/oof_LGB_TE_income3  0.83652  0.99919     5fold    6.59944  1.18776  0.00221  0.99810
+56            asifur000/book-2/oof_xgb_s6e12_fe2:oof_xgb_s6e12_fe2  0.83652  0.99717     5fold    3.71788  1.16231  0.00239  0.99773
+31                             alexchilton/-83877/oof_LGB_TE_seed1  0.83651  0.99929     5fold    6.46156  1.19839  0.00212  0.99808
+2                        aaravdc/acking/artifacts--lgb_encoded_oof  0.83651  0.99832     5fold    5.66369  1.14509  0.00064  0.99939
+29                             alexchilton/-83877/oof_LGB_TE_flags  0.83648  0.99918     5fold    6.05706  1.19013  0.00215  0.99806
+32                             alexchilton/-83877/oof_LGB_TE_seed2  0.83647  0.99925     5fold    6.51460  1.19176  0.00220  0.99791
+54            asifur000/book-2/oof_lgb_s6e12_fe1:oof_lgb_s6e12_fe1  0.83644  0.99557     5fold    3.66938  1.17679  0.00241  0.99774
+27                           alexchilton/-83877/oof_LGB_TE_3leaves  0.83644  0.99974     5fold    6.31726  1.17207  0.00213  0.99808
+44                     arizalfirdaus123/0-8387/oof_members:lgb3_te  0.83643  0.99847     5fold    8.77651  1.19339  0.00208  0.99784
+28                           alexchilton/-83877/oof_LGB_TE_4leaves  0.83642  0.99887     5fold    5.55036  1.21791  0.00227  0.99762
+12                                        abulrob/0-fold/xgb10_oof  0.83641  0.99902   unclear    1.63505  1.63348  0.00137  0.99953
+33                         alexchilton/-83877/oof_LGB_TE_wellbeing  0.83636  0.99784     5fold    5.67591  1.17805  0.00280  0.99714
+10                                        abulrob/0-fold/cat10_oof  0.83634  0.99954    10fold    1.59846  1.52426  0.00089  0.99998
+45                   arizalfirdaus123/0-8387/oof_members:xgb_d3_te  0.83632  0.99759     5fold    4.56222  1.16271  0.00252  0.99743
+39                           amirhosseinkarimiee/rition/oof_lgb_te  0.83624  0.99780     5fold    5.17810  1.17899  0.00050  0.99934
+53            asifur000/book-2/oof_cat_s6e12_fe2:oof_cat_s6e12_fe2  0.83623  0.99718     5fold    3.10188  1.20119  0.00153  0.99910
+41                           amirhosseinkarimiee/rition/oof_xgb_te  0.83622  0.99731     5fold    5.07502  1.17124  0.00072  0.99914
+23                          adiltajdar/ble-v3/oof_lgb_shallow:pred  0.83620  0.99836  5fold_s0    1.52837  1.16763  0.00093  1.00026
+60  asifur000/book-5/oof_gentf_fixed_driver:oof_gentf_fixed_driver  0.83619  0.99536     5fold    7.07235  1.15372  0.00401  0.99567
+25                                  adiltajdar/ble-v3/oof_xgb:pred  0.83617  0.99771  5fold_s0    1.53020  1.22931  0.00120  0.99974
+43                    arizalfirdaus123/0-8387/oof_members:lgb3_raw  0.83611  0.99926     5fold    3.59854  1.24534  0.00163  0.99856
+4                        aaravdc/acking/artifacts--lgb_shallow_oof  0.83610  0.99825     5fold    3.65798  1.22724  0.00070  0.99956
+35                        amirhosseinkarimiee/rition/oof_glm_boost  0.83610  0.99617     5fold    4.61027  1.15754  0.00072  0.99952
+6                        aaravdc/acking/artifacts--linear_rich_oof  0.83609  0.99626     5fold    2.16148  1.26804  0.00055  0.99983
+11                                        abulrob/0-fold/lgb10_oof  0.83606  0.99915    10fold    1.53770  1.54575  0.00133  0.99937
+21                                  adiltajdar/ble-v3/oof_cat:pred  0.83604  0.99788  5fold_s1    1.52026  1.25598  0.00085  1.00017
+22                                  adiltajdar/ble-v3/oof_lgb:pred  0.83602  0.99745  5fold_s0    1.45684  1.20809  0.00112  0.99984
+59                asifur000/book-5/oof_cat_fe1_gpu:oof_cat_fe1_gpu  0.83601  0.99654     5fold    2.36109  1.18859  0.00171  0.99927
+40                     amirhosseinkarimiee/rition/oof_lgb_te_pairs  0.83600  0.99505     5fold    4.09434  1.15030  0.00104  0.99822
+46            arizalfirdaus123/0-8387/oof_members:lgb3_te_gamstart  0.83596  0.99642     5fold   13.70798  1.22524  0.00277  0.99667
+49          ashtonpeng/ed-rev/oof--gen_rev_d192l4_e10_s0:attrition  0.83595  0.99306     5fold    5.16042  1.14008  0.00032  0.99714
+64                                      mojjeed/versed/oof_gen_rev  0.83585  0.99275     5fold    5.89359  1.14380  0.00060  0.99707
+65                                  mojjeed/versed/oof_gen_rev_10f  0.83580  0.99296    10fold    4.91165  5.24405  0.00043  0.99676
+47                      arizalfirdaus123/0-8387/oof_members:cat_d6  0.83576  0.99839     5fold    3.30995  1.25088  0.00167  0.99849
+1                           aaravdc/acking/artifacts--lgb_deep_oof  0.83573  0.99751     5fold    2.54838  1.18247  0.00071  0.99884
+17                      actuallyhrishi/re-lab/oof_lgb_per_value_te  0.83569  0.99503     5fold    3.59418  1.19189  0.00393  0.99502
+62    asifur000/book-5/oof_tab_plr_resnet_v2:oof_tab_plr_resnet_v2  0.83565  0.99173     5fold   38.24206  1.12744  0.00434  0.99593
+5                             aaravdc/acking/artifacts--linear_oof  0.83561  0.99937     5fold    1.85341  1.21013  0.00045  0.99992
+48                arizalfirdaus123/0-8387/oof_members:realmlp_bag3  0.83561  0.99413     5fold   15.96920  1.14084  0.00726  0.99146
+38                          amirhosseinkarimiee/rition/oof_lgb_raw  0.83543  0.99771     5fold    2.13116  1.18752  0.00066  0.99866
+15                            actuallyhrishi/re-lab/oof_lgb_digits  0.83535  0.99601     5fold    2.34407  1.19687  0.00336  0.99561
+42                   arizalfirdaus123/0-8387/oof_members:gam_value  0.83534  0.99892     5fold   14.37016  1.17528  0.00213  0.99885
+13                                   actuallyhrishi/re-lab/oof_lgb  0.83533  0.99697     5fold    2.27578  1.19590  0.00334  0.99586
+19                      actuallyhrishi/re-lab/oof_lgb_value_counts  0.83530  0.99621     5fold    2.59339  1.26066  0.00320  0.99586
+14                         actuallyhrishi/re-lab/oof_lgb_cat_pairs  0.83525  0.99667     5fold    2.33460  1.18464  0.00313  0.99589
+34                                 alexchilton/-83877/oof_LightGBM  0.83525  0.99752     5fold    2.20955  1.16621  0.00259  0.99684
+18                         actuallyhrishi/re-lab/oof_lgb_row_stats  0.83523  0.99663     5fold    2.25987  1.19691  0.00320  0.99591
+26                                      alexchilton/-83877/oof_GLM  0.83522  0.99953     5fold   14.56636  1.15947  0.00220  0.99826
+16                        actuallyhrishi/re-lab/oof_lgb_pair_arith  0.83495  0.99460     5fold    1.92622  1.17791  0.00459  0.99404
+61          asifur000/book-5/oof_tab_plr_resnet:oof_tab_plr_resnet  0.83491  0.98941     5fold  140.62328  1.14727  0.00758  0.98975
+37                     amirhosseinkarimiee/rition/oof_glm_te_pairs  0.83388  0.99668     5fold    1.72301  1.11661  0.00053  1.00013
+36                           amirhosseinkarimiee/rition/oof_glm_te  0.83316  0.99850     5fold    1.62717  1.11650  0.00057  1.00024
+24                               adiltajdar/ble-v3/oof_logreg:pred  0.83158  0.99547   unclear    1.21284  1.18217  0.00074  1.00101
+20                                 actuallyhrishi/re-lab/oof_tebin  0.82487  0.97380     5fold    1.17704  1.05000  0.00066  1.00108
+{'5fold': 57, '10fold': 3, '5fold_s0': 3, 'unclear': 2, '5fold_s1': 1}
+new5        435 members | nested CV 0.837789 (0.837809 0.837781 0.837778) | penalty 300 | shrink 0.924 | 40s
+new5_k4     492 members | nested CV 0.837791 (0.837808 0.837785 0.837781) | penalty 300 | shrink 0.923 | 2768s
+   new5 + 57 new against new5: +0.000002 (se 0.000006, +0.3) | splits -0.000001 +0.000005 +0.000002 | no real gain
+ten          53 members | nested CV 0.837788 (0.837795 0.837777 0.837791) | penalty 4 | shrink 0.872 | 2770s
+ten_k4       56 members | nested CV 0.837784 (0.837791 0.837774 0.837787) | penalty 4 | shrink 0.868 | 2784s
+   ten + 3 new against ten: -0.000004 (se 0.000003, -1.1) | splits -0.000004 -0.000003 -0.000004 | no real gain
+both groups with the new ones: nested CV 0.837906
+   both groups with the new ones against clean.csv: +0.000002 (se 0.000004, +0.5) | splits +0.000001 +0.000003 +0.000001 | no real gain
+only groups that passed: nested CV 0.837905
+   only groups that passed against clean.csv: +0.000000 (se 0.000000, +nan) | splits +0.000000 +0.000000 +0.000000 | no real gain
+passed: {'5fold': False, '10fold': False}
