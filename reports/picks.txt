@@ -1,0 +1,11 @@
+safe minus clean: out-of-fold -0.000015 (se 0.000016) | public +0.000040, luck there 0.000053 = +1.0 se from what CV predicts | luck on private 0.000027
+bold minus clean: out-of-fold +0.000205 (se 0.000035) | public -0.000160, luck there 0.000118 = -3.0 se from what CV predicts | luck on private 0.000059
+  clean + safe | CV is right                     : adds +0.000006 on average, second one wins 32%
+  clean + safe | public is right                 : adds +0.000049 on average, second one wins 75%
+  clean + safe | both, weighted by precision     : adds +0.000008 on average, second one wins 37%
+  clean + bold | CV is right                     : adds +0.000205 on average, second one wins 100%
+  clean + bold | public is right                 : adds +0.000007 on average, second one wins 11%
+  clean + bold | both, weighted by precision     : adds +0.000176 on average, second one wins 100%
+  clean + bold | CV gain is fake, equal to clean : adds +0.000023 on average, second one wins 50%
+  clean + bold | CV gain is fake, 0.0001 worse   : adds +0.000001 on average, second one wins 4%
+  clean + bold | 0.0002 worse                    : adds +0.000000 on average, second one wins 0%

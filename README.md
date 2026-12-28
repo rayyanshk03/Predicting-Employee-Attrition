@@ -26,11 +26,14 @@ files (downloaded from their authors) and the generated submission files.
 ## Which files to submit
 | File | Nested CV | Public score | Role |
 |---|---|---|---|
-| `submissions/clean.csv` | 0.837905 | 0.83889 | Final pick 1 (28 Dec). Never mixes models made on different data splits |
-| `submissions/safe.csv` | 0.837877 | 0.83893 | Final pick 2. The first blend, without the bank whose gain looks like overfitting |
-| `submissions/bold.csv` | 0.838054 | 0.83873 | Not a pick. Includes that bank: higher CV but lower public score, the overfitting pattern |
+| `submissions/clean.csv` | 0.837905 | 0.83889 | **Ticked as final entry 1.** Never mixes models made on different data splits |
+| `submissions/safe.csv` | 0.837877 | 0.83893 | Not ticked. Almost a copy of `clean.csv`, so a weak backup. Leaves out the bank whose gain looks like overfitting |
+| `submissions/bold.csv` | 0.838054 | 0.83873 | **Ticked as final entry 2.** Includes that bank: higher CV but lower public score, so its extra gain is probably fake |
 
-The two picks are settled with the owner on 31 December. Do not switch picks because of small public score differences.
+The two entries were ticked on Kaggle on 28 December and can be changed until the deadline. Kaggle counts the better of the two, so the second
+should differ from the first. `src/picks.py` (output `reports/picks.txt`): `safe.csv` as the second adds about +0.00001 on average. `bold.csv` adds
+about +0.0002 if its CV gain is real and close to nothing if it is fake, in which case `clean.csv` still counts. Its public score is 3 standard
+errors below what its CV predicts, so fake is the likelier case. Do not switch because of small public score differences.
 
 Own models alone (GLM, LightGBM, neural net) score 0.835533. CatBoost was stopped after two of five folds
 (0.83569, 0.83603) and XGBoost was not finished, so neither is in these files.
