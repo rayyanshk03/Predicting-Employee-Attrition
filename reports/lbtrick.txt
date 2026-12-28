@@ -1,0 +1,29 @@
+488 members, base out-of-fold AUC 0.837911
+split 0: honest public 0.83705 private 0.83641 | full trick public +0.00456 private -0.00275 | dose 0.1 public +0.00078 private +0.000024 (75s)
+split 1: honest public 0.83900 private 0.83696 | full trick public +0.00419 private -0.00314 | dose 0.1 public +0.00071 private -0.000049 (132s)
+split 2: honest public 0.83366 private 0.83897 | full trick public +0.00458 private -0.00321 | dose 0.1 public +0.00076 private -0.000012 (201s)
+split 3: honest public 0.83527 private 0.83716 | full trick public +0.00449 private -0.00333 | dose 0.1 public +0.00080 private -0.000023 (272s)
+split 4: honest public 0.84102 private 0.83780 | full trick public +0.00449 private -0.00306 | dose 0.1 public +0.00078 private -0.000016 (334s)
+split 5: honest public 0.83782 private 0.83808 | full trick public +0.00487 private -0.00339 | dose 0.1 public +0.00083 private -0.000034 (369s)
+split 6: honest public 0.83768 private 0.83795 | full trick public +0.00516 private -0.00368 | dose 0.1 public +0.00088 private -0.000026 (423s)
+split 7: honest public 0.83660 private 0.83686 | full trick public +0.00524 private -0.00403 | dose 0.1 public +0.00093 private -0.000047 (474s)
+               public   private  expected_private  private_se  private_up_in  worth_using
+trust  dose                                                                              
+1.0    0.05  0.000416 -0.000001         -0.000011    0.000004              3        False
+       0.10  0.000810 -0.000023         -0.000041    0.000008              1        False
+       0.15  0.001185 -0.000064         -0.000092    0.000013              1        False
+       0.25  0.001873 -0.000202         -0.000249    0.000023              0        False
+       0.50  0.003257 -0.000852         -0.000946    0.000054              0        False
+       1.00  0.004697 -0.003323         -0.003512    0.000139              0        False
+30.0   0.05  0.000128  0.000003         -0.000002    0.000002              6        False
+       0.10  0.000254  0.000003         -0.000007    0.000003              6        False
+       0.15  0.000376 -0.000000         -0.000015    0.000005              2        False
+       0.25  0.000611 -0.000017         -0.000042    0.000009              2        False
+       0.50  0.001139 -0.000118         -0.000167    0.000021              0        False
+       1.00  0.001942 -0.000565         -0.000664    0.000060              0        False
+1000.0 0.05  0.000015  0.000001         -0.000000    0.000000              6        False
+       0.10  0.000030  0.000002         -0.000000    0.000001              6        False
+       0.15  0.000044  0.000003         -0.000001    0.000001              6        False
+       0.25  0.000072  0.000005         -0.000002    0.000002              6        False
+       0.50  0.000140  0.000004         -0.000010    0.000005              6        False
+       1.00  0.000262 -0.000013         -0.000039    0.000009              1        False

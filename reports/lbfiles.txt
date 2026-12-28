@@ -1,0 +1,9 @@
+clean.csv: expected AUC 0.837949
+safe.csv (0.83893)             rank correlation with clean 0.99987 | expected private change -0.000040
+bold.csv (0.83873)             rank correlation with clean 0.99940 | expected private change -0.000178
+Vedant honest stack            rank correlation with clean 0.99978 | expected private change -0.000068
+goodpjw2008 part 1             rank correlation with clean 0.99788 | expected private change -0.000679
+goodpjw2008 stack              rank correlation with clean 0.99948 | expected private change -0.000163
+goodpjw2008 stack p4           rank correlation with clean 0.99973 | expected private change -0.000083
+goodpjw2008 final (0.84581)    rank correlation with clean 0.97605 | expected private change -0.006588
+NARWHAL (0.84581)              rank correlation with clean 0.97607 | expected private change -0.006577

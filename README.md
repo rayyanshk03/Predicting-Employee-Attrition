@@ -111,3 +111,15 @@ No new submission was built from this.
 | A third data split | `src/third.py` | about +0.00002 at best with six strong models. Estimated by cutting down the 10-fold group, not by training one |
 
 No new submission was built from this.
+
+## Can the 0.845 leaderboard trick help us? No (28 Dec)
+The method is [Omralinov Tamerlan's NARWHAL](https://www.kaggle.com/code/omralinovtllama/s6e12-narwhal-public-sota): use hundreds of public scores to guess the hidden public labels, then re-sort the file. [Vedant Singhal](https://www.kaggle.com/code/vedant26s/s6e12-0-84-lb-trick-public-up-private-down) replayed it first. `src/lbtrick.py` repeats the test on our own blend with 800 pretend submissions and 8 random splits (output `reports/lbtrick.txt`):
+
+| Version | Public 20% | Private 80% |
+|---|---|---|
+| Full trick | +0.0047 | **-0.0033**, down in 8 of 8 |
+| A quarter of the move | +0.0019 | -0.0002, down in 8 of 8 |
+| A tenth of the move | +0.0008 | -0.00002 |
+| Best gentle version of 18 | +0.00007 | +0.000005, far below the 0.00003 set beforehand as worth using |
+
+`src/lbfiles.py`: judged by our own probabilities, which predicted the private loss in the replay closely (-0.0035 against -0.0033), the two real 0.84581 files should score about 0.0066 below `clean.csv` on the private rows. This assumes their moves carry no information about private rows. The entries are unchanged.
