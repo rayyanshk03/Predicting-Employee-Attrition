@@ -26,11 +26,11 @@ files (downloaded from their authors) and the generated submission files.
 ## Which files to submit
 | File | Nested CV | Public score | Role |
 |---|---|---|---|
-| `submissions/safe.csv` | 0.837877 | 0.83893 | Final pick 1. Leaves out one bank whose gain looks like overfitting |
-| `submissions/bold.csv` | 0.838054 | 0.83873 | Final pick 2 for now. Includes that bank: higher CV but lower public score, the overfitting pattern |
-| `submissions/middle.csv` | not scored | not submitted | Average of the ranks of the two |
+| `submissions/clean.csv` | 0.837905 | not submitted yet | Final pick 1 (28 Dec). Never mixes models made on different data splits |
+| `submissions/safe.csv` | 0.837877 | 0.83893 | Final pick 2. The first blend, without the bank whose gain looks like overfitting |
+| `submissions/bold.csv` | 0.838054 | 0.83873 | Not a pick. Includes that bank: higher CV but lower public score, the overfitting pattern |
 
-Select both `safe` and `bold` as the two final submissions. Do not switch picks because of small public score differences.
+The two picks are settled with the owner on 31 December. Do not switch picks because of small public score differences.
 
 Own models alone (GLM, LightGBM, neural net) score 0.835533. CatBoost was stopped after two of five folds
 (0.83569, 0.83603) and XGBoost was not finished, so neither is in these files.
@@ -76,3 +76,22 @@ A second version (finer income tokens, random column orders, 20 passes) scores 0
 - The last row is a leak. Ordinary 5-fold predictions come from models that saw the labels of the rows being scored, so the student learns them second-hand. A student taught from the 313-model stack would show the same kind of fake gain, so none was built, and a cross-validation score that jumps after teaching on out-of-fold predictions should not be trusted.
 
 No new submission was built from this.
+
+## Every shared bank, one split at a time (28 Dec)
+`download_banks3.sh`, `src/banks3.py`, `src/stack3.py`, `src/carry.py`, `src/final3.py`. Reports: `reports/stack3.log`, `reports/banks3_members.csv`, `reports/carry.txt`.
+
+- **More models.** 23 more public banks give 898 usable members, 520 after removing copies (the first blend had 313).
+- **Which split was each model made on?** `banks3.py` works it out from the predictions. Rows that share an exact value get slightly different scores in each fold, because each fold has its own trained copy, so the spread between folds is above chance only for the split really used. On models whose split is known it gets 131 of 131 5-fold models right and 76 of 78 10-fold ones, with 2 left unclear. It also shows that one author's models, which a large public bank sets aside as "other split", are on the standard split.
+- **Results**, with the rule written in `stack3.py` before they were seen:
+
+| Blend | Members | Nested CV |
+|---|---|---|
+| 5-fold members of the first blend | 259 | 0.837780 |
+| All clean 5-fold members | 435 | 0.837789 |
+| 10-fold members alone | 53 | 0.837788 |
+| **Those two averaged (`clean.csv`)** | | **0.837905** |
+| First blend (`safe.csv`), splits mixed (three near-copies dropped) | 310 | 0.837875 |
+
+- The 174 new 5-fold members add +0.000010, which is inside the noise (the same members with shuffled rows cost 0.000035, so they are not harmful). Averaging the 5-fold and 10-fold blends adds +0.000115 (5.6 standard errors, up on all three stacking splits).
+- Against `safe.csv` the new file is +0.000030 better (1.8 standard errors), so it is probably a little better, not proven better. The two agree at a rank correlation of 0.99987.
+- `carry.py`: on our own two models, the gain from blending did show up on rows no model had seen. Another team reported the opposite for mixed-split banks, so the clean version is preferred.

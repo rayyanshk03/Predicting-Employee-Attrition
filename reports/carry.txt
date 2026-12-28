@@ -1,0 +1,7 @@
+control fold 0: disagreement unseen/train 0.852, squared 0.73 | blend over LightGBM alone: train rows +0.000086, unseen rows +0.000115, share kept 1.35
+control fold 1: disagreement unseen/train 0.859, squared 0.74 | blend over LightGBM alone: train rows +0.000100, unseen rows +0.000129, share kept 1.29
+control fold 2: disagreement unseen/train 0.859, squared 0.74 | blend over LightGBM alone: train rows +0.000082, unseen rows +0.000104, share kept 1.26
+new5 and ten: disagreement test/train 0.748, squared 0.56 | rank correlation on test 0.99922
+old5 and ten: disagreement test/train 0.751, squared 0.56 | rank correlation on test 0.99929
+pair and old_mix: disagreement test/train 0.739, squared 0.55 | rank correlation on test 0.99987
+new5 and old_mix: disagreement test/train 0.696, squared 0.48 | rank correlation on test 0.99982

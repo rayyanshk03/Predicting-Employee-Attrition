@@ -1,0 +1,14 @@
+5-fold 430 (old 256), 10-fold 53 (old 51), set aside: amanatar 33, other split 4
+old5        259 members | nested CV 0.837780 (0.837793 0.837777 0.837769) | penalty 300 | shrink 0.940 | 2s
+new5        435 members | nested CV 0.837789 (0.837809 0.837781 0.837778) | penalty 300 | shrink 0.924 | 3s
+   new5 against old5: +0.000010 (se 0.000011, +0.9) | splits +0.000017 +0.000003 +0.000009 | no real gain
+ten          53 members | nested CV 0.837788 (0.837795 0.837777 0.837791) | penalty 4 | shrink 0.872 | 5s
+pair: weights new5 0.50, ten 0.50 | nested CV 0.837905
+   pair against new5: +0.000115 (se 0.000021, +5.6) | splits +0.000113 +0.000112 +0.000120 | up on all, above 2 se
+old_mix     310 members | nested CV 0.837875 (0.837885 0.837877 0.837862) | penalty 221 | shrink 0.913 | 10s
+   old_mix against old5: +0.000095 (se 0.000017, +5.5) | splits +0.000092 +0.000100 +0.000093 | up on all, above 2 se
+new_mix     488 members | nested CV 0.837907 (0.837935 0.837892 0.837894) | penalty 300 | shrink 0.903 | 12s
+   new_mix against pair: +0.000003 (se 0.000015, +0.2) | splits +0.000012 -0.000000 -0.000005 | no real gain
+new5_shuf   433 members | nested CV 0.837744 (0.837753 0.837750 0.837731) | penalty 300 | shrink 0.901 | 15s
+   shuffled control against old5: -0.000035 (se 0.000013, -2.6) | splits -0.000040 -0.000028 -0.000039 | no real gain
+new5 beats its control: True

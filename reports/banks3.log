@@ -1,0 +1,15 @@
+skip amanatar_glm_v5 auc 0.78262 shift 0.049 sd 0.934
+898 usable, 520 after removing copies
+split
+10fold          53
+5fold          463
+5fold_s2024      1
+unclear          3
+
+known 10-fold (our10_, own10_): 78 {'10fold': 76, 'unclear': 2} | mean spread {'5fold': {'min': 1.455, '50%': 2.595, 'max': 50.601}, '10fold': {'min': 1.42, '50%': 2.466, 'max': 31.389}, 'half': {'min': 1.387, '50%': 2.361, 'max': 30.911}}
+
+known 5-fold (our5_, dimitrios, areebbb): 131 {'5fold': 131} | mean spread {'5fold': {'min': 1.259, '50%': 6.083, 'max': 18.489}, '10fold': {'min': 1.228, '50%': 3.407, 'max': 8.965}, 'half': {'min': 1.04, '50%': 1.16, 'max': 1.278}}
+
+goodpjw: 74 {'5fold': 74} | mean spread {'5fold': {'min': 2.635, '50%': 5.657, 'max': 52.41}, '10fold': {'min': 1.836, '50%': 3.187, 'max': 24.326}, 'half': {'min': 1.071, '50%': 1.164, 'max': 1.235}}
+
+named 10f / fo10 / adacausal10: 24 {'10fold': 12, '5fold': 10, 'unclear': 2} | mean spread {'5fold': {'min': 1.32, '50%': 2.961, 'max': 7.407}, '10fold': {'min': 1.314, '50%': 2.876, 'max': 3.975}, 'half': {'min': 1.114, '50%': 1.864, 'max': 3.493}}
