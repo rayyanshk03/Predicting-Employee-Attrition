@@ -1,7 +1,10 @@
 # Kaggle S6E12: Predicting Employee Attrition
 
-Metric: ROC AUC. Deadline: 31 Dec 2026, 23:59 UTC (1 Jan 2027, 05:29 IST).
-Limits: 5 submissions a day, 2 final picks.
+**Final result: 246th of 3,525 teams (top 7%), private score 0.83888**, as the two-person team "Will & Rayyan" with
+[Will](https://www.kaggle.com/wguesdon). Up from about 585th on the public leaderboard. Checked on 1 January 2027, while Kaggle
+still listed the ranking as preliminary.
+
+Metric: ROC AUC. The competition closed on 31 Dec 2026 at 23:59 UTC.
 
 ## Run it
 Needs Python 3.13. Timings are from an Apple M4 with 16 GB of memory.
@@ -23,17 +26,24 @@ files (downloaded from their authors) and the generated submission files.
 | Public models | `src/banks.py` | Lines up public out-of-fold predictions; removes blends, near copies and members early-stopped on the scored fold (where labelled) |
 | Stack | `src/stack.py` | Penalised logistic stack, scored with nested CV on three splits |
 
-## Which files to submit
-| File | Nested CV | Public score | Role |
+## How the files scored
+| File | Nested CV | Public (20%) | Private (80%) |
 |---|---|---|---|
-| `submissions/clean.csv` | 0.837905 | 0.83889 | **Ticked as final entry 1.** Never mixes models made on different data splits |
-| `submissions/safe.csv` | 0.837877 | 0.83893 | Not ticked. Almost a copy of `clean.csv`, so a weak backup. Leaves out the bank whose gain looks like overfitting |
-| `submissions/bold.csv` | 0.838054 | 0.83873 | **Ticked as final entry 2.** Includes that bank: higher CV but lower public score, so its extra gain is probably fake |
+| Will's best file, which set the team's rank | | 0.83899 | **0.83888** |
+| `team.csv`: `clean.csv` joined with models from Will | 0.837948 | 0.83892 | 0.83886 |
+| `safe.csv` | 0.837877 | 0.83893 | 0.83883 |
+| `clean.csv`: never mixes models made on different data splits | 0.837905 | 0.83889 | 0.83881 |
+| `bold.csv`: adds a bank whose gain looked like overfitting | 0.838054 | 0.83873 | 0.83870 |
 
-The two entries were ticked on Kaggle on 28 December and can be changed until the deadline. Kaggle counts the better of the two, so the second
-should differ from the first. `src/picks.py` (output `reports/picks.txt`): `safe.csv` as the second adds about +0.00001 on average. `bold.csv` adds
-about +0.0002 if its CV gain is real and close to nothing if it is fake, in which case `clean.csv` still counts. Its public score is 3 standard
-errors below what its CV predicts, so fake is the likelier case. Do not switch because of small public score differences.
+Both final picks were files made by Will. This repo builds `safe.csv`, `clean.csv` and `bold.csv`. Will's models and the code for
+`team.csv` are not included.
+
+- **The overfitting warning held up.** `bold.csv` had the highest nested CV here and the lowest private score.
+- **Small CV gaps did not decide the order.** `clean.csv` was 0.000030 ahead of `safe.csv` in nested CV and finished 0.00002 behind it.
+- **Teaming up helped.** Will's file beat the best file from this repo by 0.00005.
+- **The 0.846 public scores did not last.** The winning private score was 0.83952, and 50th place was about 0.83903.
+
+The sections below were written during the competition and are left as they were, so "the picks" there means the plan at that time.
 
 Own models alone (GLM, LightGBM, neural net) score 0.835533. CatBoost was stopped after two of five folds
 (0.83569, 0.83603) and XGBoost was not finished, so neither is in these files.
@@ -134,3 +144,7 @@ Some authors leave model predictions in a notebook's output without making a dat
 | `clean.csv` | 60 | +0.000002 (0.5 standard errors) |
 
 None passed the rule set beforehand, so no new file was written. About 220 of 576 public notebooks were not looked at, because Kaggle stopped answering after many requests in a short time. After 174 new models added 0.00001 and these 57 added nothing, more of the same kind is unlikely to help.
+
+## Pretrained transformer on Kaggle GPUs (31 Dec)
+`kaggle/` holds the training script and `src/pretf_check.py` the original test. The two-seed averages score 0.836900, and 0.837030 after the second
+stage, our best single model. Added to the final joint blend they change nested CV by less than 0.000001, so they were not used.
