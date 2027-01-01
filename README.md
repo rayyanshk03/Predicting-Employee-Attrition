@@ -15,8 +15,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
    [data page](https://www.kaggle.com/competitions/playground-series-s6e12/data). Leave it in Downloads.
 2. `./run_all.sh` fetches the public prediction banks, trains the models and writes `submissions/`.
 
-Not in this repo: competition data (Kaggle's rules forbid redistributing it), other people's prediction
-files (downloaded from their authors) and the generated submission files.
+`results/` keeps this repo's own model predictions, the four submission files it built and the GPU training logs.
+
+Not in this repo: competition data (Kaggle's rules forbid redistributing it) and other people's prediction
+files (downloaded from their authors).
 
 ## How it works
 | Step | File | What it does |
